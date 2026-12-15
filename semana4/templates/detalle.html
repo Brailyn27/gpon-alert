@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Detalle de incidencia | GPON Alert{% endblock %}
+{% block content %}
+{% include "nav.html" %}
+<a class="back" href="{% if evento.cierre %}{% url 'historial' %}{% else %}{% url 'activas' %}{% endif %}">← {% if evento.cierre %}Volver al historial{% else %}Volver a alertas activas{% endif %}</a>
+<div class="intro"><div><h1>PON {{ evento.puerto.codigo }}</h1><p>{{ evento.puerto.olt.nombre }} · Incidencia #{{ evento.id }}</p></div>{% include "estado_evento.html" %}</div>
+<section class="card"><h2>Datos de la incidencia</h2>
+  <dl>
+    <div><dt>Apertura</dt><dd>{{ evento.apertura|date:"d/m/Y H:i" }}</dd></div>
+    {% if evento.cierre %}
+      <div><dt>Cierre</dt><dd>{{ evento.cierre|date:"d/m/Y H:i" }}</dd></div>
+      <div><dt>Duración</dt><dd>{{ evento.duracion_minutos }} min</dd></div>
+    {% endif %}
+    <div><dt>Último sondeo del puerto</dt><dd>{% if ultimo %}{{ ultimo.fecha|date:"d/m/Y H:i" }}{% else %}Sin registros{% endif %}</dd></div>
+    <div><dt>Última lectura válida</dt><dd>{% if valido %}{{ valido.fecha|date:"d/m/Y H:i" }}{% else %}Sin registros{% endif %}</dd></div>
+  </dl>
+  {% if not ultimo or ultimo.resultado == "FALLIDO" %}<p class="warning">Sin datos actuales del puerto.</p>{% endif %}
+</section>
+<section class="card list"><h2>ONU afectadas ({{ evento.total_afectadas }})</h2>
+  <p class="muted">Estado según el último sondeo válido del puerto.</p>
+  <ul>
+    {% for numero, estado in afectadas %}
+      <li><strong>ONU {{ numero }}</strong><span class="status {% if estado == 'CAIDA' %}active{% elif estado == 'EN_LINEA' %}resolved{% endif %}">{% if estado == 'CAIDA' %}Caída{% elif estado == 'EN_LINEA' %}En línea{% else %}Sin datos{% endif %}</span></li>
+    {% empty %}
+      <li>Sin ONU asociadas.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
