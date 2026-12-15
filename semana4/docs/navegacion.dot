@@ -1,0 +1,15 @@
+digraph Flujos {
+  graph [pad=.16, nodesep=.48, ranksep=.52, bgcolor=white];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF2FA", color="#7596B8", fontcolor="#102238", fontname="DejaVu Sans", fontsize=11, margin=".16,.10"];
+  edge [color="#52708E", fontcolor="#27435C", fontname="DejaVu Sans", fontsize=9, arrowsize=.70];
+  acceso [label="Acceso\nFormulario de sesión"];
+  alertas [label="Alertas activas"];
+  historial [label="Historial\nFiltros por puerto y fecha"];
+  detalle [label="Detalle de la incidencia", fillcolor="#DEF3EF", color="#489587"];
+  acceso -> alertas [label=" Credenciales válidas"];
+  alertas -> historial [dir=both];
+  alertas -> detalle [dir=both, label=" Evento activo"];
+  historial -> detalle [dir=both, label=" Evento resuelto"];
+  {rank=same; alertas; historial;}
+  alertas -> acceso [label=" Cerrar sesión", style=dashed, constraint=false];
+}

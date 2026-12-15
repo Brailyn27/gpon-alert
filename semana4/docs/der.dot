@@ -1,0 +1,25 @@
+digraph GPON {
+  graph [label="GPON Alert  |  Diagrama entidad–relación\nSemana 4   •   Modelo de dominio SQLite", labelloc=t, labeljust=l, fontname="DejaVu Sans Bold", fontsize=19, fontcolor="#102238", bgcolor="#FFFFFF", pad=.3, nodesep=.4, ranksep=.53, outputorder=edgesfirst];
+  node [shape=Mrecord, style=filled, fillcolor="#EAF2FA", color="#7596B8", fontname="DejaVu Sans", fontsize=10, fontcolor="#102238", margin=".13,.08"];
+  edge [color="#52708E", fontcolor="#27435C", fontname="DejaVu Sans", fontsize=9.5, dir=both, arrowhead=crowodot, arrowtail=teetee, arrowsize=.70];
+  olt [label="{OLT|PK  id\lnombre (único)\l}"];
+  puerto [label="{PUERTO_PON|PK  id\lFK  olt_id\lcodigo\l}"];
+  onu [label="{ONU|PK  id\lFK  puerto_id\lnumero\l}"];
+  sondeo [label="{SONDEO|PK  id\lFK  puerto_id\lfecha · resultado\l}"];
+  incidencia [label="{INCIDENCIA|PK  id\lFK  puerto_id\lapertura · cierre (opcional)\l}", fillcolor="#DEF3EF", color="#489587"];
+  lectura [label="{LECTURA_ONU|PK  id\lFK  sondeo_id\lFK  onu_id\lestado\l}"];
+  enlace [label="{INCIDENCIA_ONU|PK  id\lFK  incidencia_id\lFK  onu_id\l}", fillcolor="#DEF3EF", color="#489587"];
+  olt -> puerto;
+  puerto -> sondeo;
+  puerto -> onu;
+  puerto -> incidencia;
+  sondeo -> lectura;
+  onu -> lectura;
+  onu -> enlace;
+  incidencia -> enlace;
+  {rank=same; sondeo; onu; incidencia;}
+  {rank=same; lectura; enlace;}
+  clave [shape=plaintext, style="", fontsize=9, label="Cada vínculo representa 1 a 0..N del padre al hijo.\nINCIDENCIA y ONU se relacionan N a M mediante INCIDENCIA_ONU.\nPK = clave primaria   •   FK = clave foránea"];
+  lectura -> clave [style=invis];
+  enlace -> clave [style=invis];
+}
