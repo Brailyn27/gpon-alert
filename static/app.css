@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: var(--blue); }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #3087f4; outline-offset: 3px; }
 .shell { width: min(100% - 32px, 930px); margin-inline: auto; }
@@ -51,8 +51,13 @@ dd { margin: 4px 0 0; font-size: .97rem; font-weight: 680; }
 .login { margin: clamp(30px, 10vh, 85px) auto 0; max-width: 430px; padding: 24px; }
 .fields { display: grid; gap: 7px; margin-top: 22px; }
 label { display: block; font-size: .86rem; font-weight: 700; }
-input, select { width: 100%; min-width: 0; padding: 9px; min-height: 43px; border: 1px solid #a4b4c4; border-radius: 8px; background: white; }
+input, select, textarea { width: 100%; min-width: 0; padding: 9px; min-height: 43px; border: 1px solid #a4b4c4; border-radius: 8px; background: white; }
+textarea { resize: vertical; }
 .fields input { margin-bottom: 7px; }
+#seguimiento { margin-top: 12px; }
+.nota { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.nota p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.nota .muted { font-size: .86rem; margin-bottom: 4px; }
 .primary { background: var(--blue); color: white; min-height: 44px; font-weight: 700; border: 0; border-radius: 8px; padding: 9px 14px; }
 .filters { display: grid; gap: 12px; margin-bottom: 12px; align-items: end; }
 .filters label { margin-bottom: 5px; }

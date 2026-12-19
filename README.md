@@ -18,6 +18,12 @@ $py = ".\.venv\Scripts\python.exe"
 
 Abre http://127.0.0.1:8000/ con el usuario local `operador.demo` y la contraseña `GponDemo2026!`. Las cuentas y la configuración de desarrollo son exclusivamente para uso local.
 
+## Primer incremento funcional
+
+Desde **Alertas activas**, abre el detalle de una incidencia. En **Seguimiento**, escribe una nota de hasta 300 caracteres y pulsa **Guardar nota**. La nota aparece en la misma pantalla con el usuario y la fecha. Recarga el detalle para comprobar que sigue guardada. También puedes consultar y registrar notas desde el detalle de una incidencia resuelta en **Historial**.
+
+Si ya tienes una base de una ejecución anterior, vuelve a ejecutar `preparar_demo.py` para aplicar la migración de seguimiento y conservar tus registros.
+
 ## Procesamiento
 
 - `preparar_demo.py` inicializa `gpon_alert.sqlite3` con `crear_bd.sql`, aplica las migraciones de Django y crea las cuentas de prueba. El SQL incluye una alerta activa en 1/1/1 y dos resueltas.

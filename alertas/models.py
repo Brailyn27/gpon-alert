@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from monitoreo.models import Onu, PuertoPon
 
@@ -24,3 +25,13 @@ class IncidenciaOnu(models.Model):
     class Meta:
         managed = False
         db_table = "incidencia_onu"
+
+
+class NotaIncidencia(models.Model):
+    incidencia = models.ForeignKey(Incidencia, models.PROTECT, related_name="notas")
+    autor = models.ForeignKey(settings.AUTH_USER_MODEL, models.PROTECT)
+    texto = models.CharField(max_length=300)
+    creada = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-creada", "-pk"]

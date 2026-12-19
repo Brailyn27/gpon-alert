@@ -26,4 +26,23 @@
     {% endfor %}
   </ul>
 </section>
+<section class="card" id="seguimiento" aria-labelledby="seguimiento-titulo">
+  <h2 id="seguimiento-titulo">Seguimiento</h2>
+  <form method="post" class="fields" action="{% url 'detalle' evento.pk %}#seguimiento">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.texto.label_tag }}
+    {{ form.texto }}
+    {{ form.texto.errors }}
+    <button class="primary" type="submit">Guardar nota</button>
+  </form>
+  {% for nota in notas %}
+    <article class="nota">
+      <p class="muted">{{ nota.autor.get_username }} · {{ nota.creada|date:"d/m/Y H:i" }}</p>
+      <p>{{ nota.texto }}</p>
+    </article>
+  {% empty %}
+    <p class="muted nota">Todavía no hay notas de seguimiento.</p>
+  {% endfor %}
+</section>
 {% endblock %}

@@ -6,7 +6,7 @@ from django.core.management import call_command
 from django.db import connection
 from django.test import TestCase
 
-from alertas.models import Incidencia
+from alertas.models import Incidencia, NotaIncidencia
 from monitoreo.models import PuertoPon, Sondeo
 from monitoreo.sondeos import registrar
 
@@ -60,6 +60,34 @@ class FlujoTest(TestCase):
         fin = self.leer(35, 0)
         evento.refresh_from_db()
         self.assertEqual(evento.cierre, fin.fecha)
+
+    def test_seguimiento_guarda_y_muestra_nota_en_su_incidencia(self):
+        ruta = "/incidencias/1/"
+        texto = "Se verificó el puerto en el panel."
+        self.assertEqual(self.client.post(ruta, {"texto": texto}).status_code, 302)
+        self.assertFalse(NotaIncidencia.objects.exists())
+        operador = get_user_model().objects.create_user("operador")
+        self.client.force_login(operador)
+
+        respuesta = self.client.post(ruta, {"texto": f" {texto} "})
+
+        self.assertRedirects(respuesta, ruta + "#seguimiento")
+        nota = NotaIncidencia.objects.get()
+        self.assertEqual((nota.incidencia_id, nota.autor, nota.texto), (1, operador, texto))
+        self.assertContains(self.client.get(ruta), texto)
+        self.assertNotContains(self.client.get("/incidencias/2/"), texto)
+        self.assertEqual(NotaIncidencia.objects.count(), 1)
+
+    def test_seguimiento_rechaza_notas_invalidas(self):
+        self.client.force_login(get_user_model().objects.create_user("operador"))
+        for texto, mensaje in (
+            ("  ", "Escribe una nota de seguimiento."),
+            ("a" * 301, "La nota admite hasta 300 caracteres."),
+        ):
+            with self.subTest(texto=texto):
+                respuesta = self.client.post("/incidencias/1/", {"texto": texto})
+                self.assertContains(respuesta, mensaje)
+        self.assertFalse(NotaIncidencia.objects.exists())
 
     def test_puertos_separados(self):
         otro = PuertoPon.objects.get(pk=2)

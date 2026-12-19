@@ -1,10 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
+from django.db import IntegrityError, OperationalError
 from django.db.models import Count, OuterRef, Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_http_methods
 
 from monitoreo.models import LecturaOnu, Sondeo
-from .forms import HistorialForm
+from .forms import HistorialForm, NotaIncidenciaForm
 from .models import Incidencia
 
 
@@ -31,8 +34,21 @@ def activas(request):
 
 
 @login_required
+@require_http_methods(["GET", "HEAD", "POST"])
 def detalle(request, pk):
     evento = get_object_or_404(incidencias(), pk=pk)
+    form = NotaIncidenciaForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        nota = form.save(commit=False)
+        nota.incidencia = evento
+        nota.autor = request.user
+        try:
+            nota.save()
+        except (IntegrityError, OperationalError):
+            form.add_error(None, "No se pudo guardar la nota. Inténtalo de nuevo.")
+        else:
+            return redirect(reverse("detalle", args=[evento.pk]) + "#seguimiento")
+
     sondeos = Sondeo.objects.filter(puerto=evento.puerto).order_by("-fecha")
     if evento.cierre:
         sondeos = sondeos.filter(fecha__lte=evento.cierre)
@@ -49,6 +65,7 @@ def detalle(request, pk):
     ]
     return render(request, "detalle.html", {
         "evento": evento, "ultimo": ultimo, "valido": valido, "afectadas": afectadas,
+        "form": form, "notas": evento.notas.select_related("autor"),
     })
 
 
