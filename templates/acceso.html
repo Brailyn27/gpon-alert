@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Acceso | GPON Alert{% endblock %}
+{% block content %}
+<section class="login card">
+  <h1>Iniciar sesión</h1>
+  <p class="muted">Accede al panel de incidencias GPON.</p>
+  <form method="post" class="fields">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="{{ form.username.id_for_label }}">Usuario</label>
+    {{ form.username }}{{ form.username.errors }}
+    <label for="{{ form.password.id_for_label }}">Contraseña</label>
+    {{ form.password }}{{ form.password.errors }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="primary" type="submit">Entrar al panel</button>
+  </form>
+</section>
+{% endblock %}

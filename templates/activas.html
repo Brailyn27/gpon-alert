@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Alertas activas | GPON Alert{% endblock %}
+{% block content %}
+{% include "nav.html" with activa="activas" %}
+<div class="intro"><div><h1>Alertas activas</h1><p>Posibles averías colectivas pendientes de recuperación.</p></div><span class="count" aria-label="{{ total }} activas">{{ total }}</span></div>
+<div class="cards">
+  {% for evento in eventos %}
+    {% include "tarjeta_evento.html" %}
+  {% empty %}
+    <p class="card">No hay alertas activas.</p>
+  {% endfor %}
+</div>
+<section class="card list">
+  <h2>Último sondeo por puerto</h2>
+  <p class="muted">Se confirma una alerta si al menos {{ umbral }} ONU del mismo puerto pasan de en línea a caídas y siguen caídas en el siguiente sondeo válido consecutivo dentro de {{ ventana }} minutos.</p>
+  <ul>
+    {% for s in sondeos %}
+      <li>
+        <div><strong>PON {{ s.puerto.codigo }}</strong>
+          <p class="muted">{{ s.puerto.olt.nombre }} · {{ s.fecha|date:"d/m/Y H:i" }}</p>
+        </div>
+        {% if s.resultado == "FALLIDO" %}
+          <span class="status">Sin datos actuales</span>
+        {% else %}
+          <span class="status {% if s.caidas %}active{% else %}resolved{% endif %}">{{ s.caidas }} de {{ s.total }} ONU caídas</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

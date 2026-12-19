@@ -1,0 +1,15 @@
+<article class="card event">
+  <div class="card-head">
+    <div><p class="muted">{{ evento.puerto.olt.nombre }}</p><h2>PON {{ evento.puerto.codigo }}</h2></div>
+    {% include "estado_evento.html" %}
+  </div>
+  <dl>
+    <div><dt>Apertura</dt><dd>{{ evento.apertura|date:"d/m/Y H:i" }}</dd></div>
+    <div><dt>ONU afectadas</dt><dd>{{ evento.total_afectadas }}</dd></div>
+    {% if evento.cierre %}
+      <div><dt>Cierre</dt><dd>{{ evento.cierre|date:"d/m/Y H:i" }}</dd></div>
+      <div><dt>Duración</dt><dd>{{ evento.duracion_minutos }} min</dd></div>
+    {% endif %}
+  </dl>
+  <a class="detail-link" href="{% url 'detalle' evento.id %}">Ver detalle <span aria-hidden="true">→</span></a>
+</article>

@@ -1,0 +1,4 @@
+<nav class="tabs" aria-label="Monitoreo">
+  <a href="{% url 'activas' %}" {% if activa == "activas" %}aria-current="page"{% endif %}>Alertas activas</a>
+  <a href="{% url 'historial' %}" {% if activa == "historial" %}aria-current="page"{% endif %}>Historial</a>
+</nav>

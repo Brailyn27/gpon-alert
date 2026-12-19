@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GPON Alert{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="{% url 'activas' %}"><span class="signal" aria-hidden="true">◈</span> GPON Alert</a>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}<button class="quiet" type="submit">Cerrar sesión</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="shell">{% block content %}{% endblock %}</main>
+  <footer class="shell footer">Datos simulados · Hora de Santo Domingo (UTC−4)</footer>
+</body>
+</html>
+

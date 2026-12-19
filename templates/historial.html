@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Historial | GPON Alert{% endblock %}
+{% block content %}
+{% include "nav.html" with activa="historial" %}
+<div class="intro"><div><h1>Historial</h1><p>Consulta las incidencias resueltas por puerto y fecha.</p></div></div>
+<form class="card filters" method="get">
+  {% for campo in form %}
+    <div><label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}{{ campo.errors }}</div>
+  {% endfor %}
+  <button class="primary" type="submit">Aplicar filtros</button>
+  {% if request_get %}<a href="{% url 'historial' %}">Limpiar</a>{% endif %}
+</form>
+<div class="cards">
+  {% if not form.errors %}
+    {% for evento in eventos %}
+      {% include "tarjeta_evento.html" %}
+    {% empty %}
+      <p class="card">No hay incidencias resueltas que coincidan con los filtros.</p>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
